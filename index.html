@@ -1,18 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JS Concept Quiz</title>
-    <link rel="stylesheet" href="style.css"/>
-</head>
-<body>
-    <p id="ques-no"></p>
-    <h2 id="text"></h2>
-    <p id="feedback"></p>
-    <div id="options"></div>
-    <button id="next-btn" style="display: none;">Next</button>
-    <button id="restart-btn" style="display: none;">Play again</button>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="quiz-card">
+      <div id="progress-track">
+        <div id="progress-fill"></div>
+      </div>
+      <p id="ques-no"></p>
+      <h2 id="text"></h2>
+      <p id="feedback"></p>
+      <div id="options"></div>
+      <button id="next-btn" style="display: none">Next</button>
+      <button id="restart-btn" style="display: none">Play again</button>
+    </div>
     <script src="app.js"></script>
-</body>
+  </body>
 </html>

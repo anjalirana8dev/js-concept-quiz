@@ -52,15 +52,18 @@ const optionsBox = document.getElementById("options");
 const nextBtn = document.getElementById("next-btn");
 const feedback = document.getElementById("feedback");
 const restartBtn = document.getElementById("restart-btn");
+const progressFill = document.getElementById("progress-fill");
 
 function render() {
   const q = questions[currentQuestion];
-  questionNo.textContent =
-    "Question " + (currentQuestion + 1) + " / " + questions.length;
+  questionNo.textContent = "Question " + (currentQuestion + 1) + " / " + questions.length;
   text.textContent = q.question;
   optionsBox.textContent = "";
   feedback.textContent = "";
   nextBtn.style.display = "none";
+
+  const percent = ((currentQuestion + 1) / questions.length) * 100;
+  progressFill.style.width = percent + "%";
 
   q.options.forEach(function (opt, i) {
     const btn = document.createElement("button");
