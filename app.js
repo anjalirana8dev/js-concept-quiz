@@ -50,6 +50,8 @@ const questionNo = document.getElementById("ques-no");
 const text = document.getElementById("text");
 const optionsBox = document.getElementById("options");
 const nextBtn = document.getElementById("next-btn");
+const feedback = document.getElementById("feedback");
+const restartBtn = document.getElementById("restart-btn");
 
 function render() {
   const q = questions[currentQuestion];
@@ -57,6 +59,8 @@ function render() {
     "Question " + (currentQuestion + 1) + " / " + questions.length;
   text.textContent = q.question;
   optionsBox.textContent = "";
+  feedback.textContent = "";
+  nextBtn.style.display = "none";
 
   q.options.forEach(function (opt, i) {
     const btn = document.createElement("button");
@@ -70,17 +74,23 @@ function render() {
 
       const selected = Number(btn.dataset.index);
 
+      const allBtns = optionsBox.querySelectorAll("button");
+
       if (selected === q.answer) {
         score++;
         btn.classList.add("correct");
+        feedback.textContent = "Correct";
       } else {
         btn.classList.add("wrong");
+        feedback.textContent = "Wrong";
+        allBtns[q.answer].classList.add("correct");
       }
 
-      const allBtns = optionsBox.querySelectorAll("button");
       allBtns.forEach(function (b) {
         b.disabled = true;
       });
+
+      nextBtn.style.display = "inline-block";
     });
   });
 }
@@ -96,6 +106,16 @@ nextBtn.addEventListener("click", function () {
     questionNo.textContent = "Quiz Finished!";
     text.textContent = "Your Score: " + score + " / " + questions.length;
     optionsBox.textContent = "";
+    feedback.textContent = "";
     nextBtn.style.display = "none";
+    restartBtn.style.display = "inline-block";
   }
+});
+
+restartBtn.addEventListener("click", function () {
+  currentQuestion = 0;
+  score = 0;
+  answered = false;
+  restartBtn.style.display = "none";
+  render();
 });
